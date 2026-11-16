@@ -1,0 +1,25 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  height: 100%;
+}
+
+body {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #0d0d0d;
+  color: #e0e0e0;
+  font-family: ui-monospace, "Courier New", monospace;
+  font-size: 14px;
+  letter-spacing: 0.05em;
+}
+
+main p {
+  border: 1px solid #333;
+  padding: 0.75em 1.5em;
+}
