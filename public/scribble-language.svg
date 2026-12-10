@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-6 -3 112 30" preserveAspectRatio="none">
+  <g transform="rotate(-3 50.0 12.0)">
+    <path
+        d="M30.0 2.5
+           Q50.0 1.8 70.1 2.6
+           L74.1 4.7
+           Q48.6 5.5 23.2 4.3
+           L18.9 6.5
+           Q50.9 6.9 83.0 6.3
+           L92.1 8.4
+           Q52.2 9.6 12.3 8.5
+           L6.9 10.8
+           Q51.0 10.0 95.0 11.0
+           L93.1 11.7
+           Q48.1 10.6 3.2 11.7
+           L8.9 13.5
+           Q51.9 13.4 95.0 13.4
+           L87.5 15.3
+           Q49.9 15.5 12.2 15.6
+           L18.2 17.8
+           Q49.9 17.8 81.6 17.7
+           L75.2 19.1
+           Q49.2 19.6 23.3 18.7
+           L30.5 20.6
+           Q48.4 19.9 66.3 20.8"
+        fill="none"
+        stroke="#e0e0e0"
+        stroke-width="3.2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        vector-effect="non-scaling-stroke"
+    />
+    <path
+        d="M0.2 8.0
+           Q50 6.1 98.0 6.3
+           M2.6 7.0
+           Q50 9.0 99.7 8.0
+           M1.2 7.3
+           Q50 4.5 96.6 5.4"
+        fill="none"
+        stroke="#e0e0e0"
+        stroke-width="1.2"
+        stroke-linecap="round"
+        vector-effect="non-scaling-stroke"
+    />
+  </g>
+</svg>
