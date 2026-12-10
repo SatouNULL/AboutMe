@@ -1,0 +1,51 @@
+name: Deploy to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "0 0 * * *"
+  workflow_dispatch:
+
+env:
+  GITHUB_USERNAME: SatouNULL
+  DISCORD_ID: "347309329537302528"
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - name: Update profile pictures
+        run: |
+          curl -sfL -o github.tmp "https://github.com/$GITHUB_USERNAME.png" && mv github.tmp public/avatars/github.png
+          avatar=$(curl -sf "https://api.lanyard.rest/v1/users/$DISCORD_ID" | jq -r '.data.discord_user.avatar // empty')
+          if [ -n "$avatar" ]; then
+            extension=png
+            if [[ "$avatar" == a_* ]]; then extension=gif; fi
+            curl -sfL -o discord.tmp "https://cdn.discordapp.com/avatars/$DISCORD_ID/$avatar.$extension?size=256" && mv discord.tmp public/avatars/discord.png
+          fi
+      - run: npm run build
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+      - id: deployment
+        uses: actions/deploy-pages@v4
