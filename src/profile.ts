@@ -16,6 +16,11 @@ export const profile = {
       url: "https://www.youtube.com/@IA_PROJECT",
       image: "artists/ia.jpg",
     },
+    {
+      title: "HIMEHINA",
+      url: "https://www.youtube.com/@HimeHina",
+      image: "artists/himehina.jpg",
+    },
   ],
   oshi: [
     { name: "AZKi", image: "artists/azki.jpg", url: "https://www.youtube.com/@AZKi" },
@@ -24,6 +29,9 @@ export const profile = {
     { name: "Kikirara Vivi", image: "artists/kikirara-vivi.jpg", url: "https://www.youtube.com/@KikiraraVivi" },
     { name: "Tokoyami Towa", image: "artists/tokoyami-towa.jpg", url: "https://www.youtube.com/@TokoyamiTowa" },
     { name: "Uruha Rushia", image: "artists/uruha-rushia.jpg", url: "https://www.youtube.com/channel/UCl_gCybOJRIgOXw6Qb4qJzQ" },
+    { name: "Otonose Kanade", image: "artists/otonose-kanade.jpg", url: "https://www.youtube.com/@OtonoseKanade" },
+    { name: "Hiodoshi Ao", image: "artists/hiodoshi-ao.jpg", url: "https://www.youtube.com/@HiodoshiAo" },
+    { name: "Rindo Chihaya", image: "artists/rindo-chihaya.jpg", url: "https://www.youtube.com/@RindoChihaya" },
   ],
 
   waifus: [
