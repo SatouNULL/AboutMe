@@ -34,7 +34,7 @@ export const profile = {
     { name: "C.C.", image: "characters/cc.png", url: "https://myanimelist.net/character/1111" },
     { name: "Vladilena Milizé", image: "characters/lena.png", url: "https://myanimelist.net/character/150824" },
     { name: "Ene", image: "characters/ene.png", url: "https://myanimelist.net/character/67169" },
-    { name: "IA", image: "artists/ia.jpg", url: "https://ia-aria.com/" },
+    { name: "IA", image: "characters/ia.png", url: "https://ia-aria.com/" },
     { name: "A2", image: "characters/a2.png", url: "https://www.square-enix-games.com/en_US/games/nier-automata" },
     { name: "Rice Shower", image: "characters/rice-shower.png", url: "https://umamusume.com/" },
     { name: "Veliona", image: "characters/veliona.webp", url: "https://honkaiimpact3.hoyoverse.com/global/en-us" },
