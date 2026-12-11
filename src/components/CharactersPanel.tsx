@@ -5,11 +5,11 @@ import CharacterGrid from "./CharacterGrid";
 export default function CharactersPanel() {
   return (
     <>
-      <Section title="oshi">
+      <Section title="oshis">
         <CharacterGrid items={profile.oshi} />
       </Section>
 
-      <Section title="waifu">
+      <Section title="waifus">
         <CharacterGrid items={profile.waifus} />
       </Section>
 
