@@ -19,14 +19,15 @@ export const profile = {
   ],
   oshi: [
     { name: "AZKi", image: "oshis/azki.jpg", url: "https://www.youtube.com/@AZKi" },
+    { name: "Uruha Rushia", image: "oshis/uruha-rushia.jpg", url: "https://www.youtube.com/channel/UCl_gCybOJRIgOXw6Qb4qJzQ" },
     { name: "Tokino Sora", image: "oshis/tokino-sora.jpg", url: "https://www.youtube.com/@TokinoSora" },
     { name: "Hoshimachi Suisei", image: "oshis/hoshimachi-suisei.jpg", url: "https://www.youtube.com/@HoshimachiSuisei" },
     { name: "Kikirara Vivi", image: "oshis/kikirara-vivi.jpg", url: "https://www.youtube.com/@KikiraraVivi" },
     { name: "Tokoyami Towa", image: "oshis/tokoyami-towa.jpg", url: "https://www.youtube.com/@TokoyamiTowa" },
-    { name: "Uruha Rushia", image: "oshis/uruha-rushia.jpg", url: "https://www.youtube.com/channel/UCl_gCybOJRIgOXw6Qb4qJzQ" },
     { name: "Otonose Kanade", image: "oshis/otonose-kanade.jpg", url: "https://www.youtube.com/@OtonoseKanade" },
-    { name: "Hiodoshi Ao", image: "oshis/hiodoshi-ao.jpg", url: "https://www.youtube.com/@HiodoshiAo" },
     { name: "Rindo Chihaya", image: "oshis/rindo-chihaya.jpg", url: "https://www.youtube.com/@RindoChihaya" },
+    { name: "Hiodoshi Ao", image: "oshis/hiodoshi-ao.jpg", url: "https://www.youtube.com/@HiodoshiAo" },
+    { name: "Ouro Kronii", image: "oshis/ouro-kronii.jpg", url: "https://www.youtube.com/@OuroKronii" },
     { name: "HIMEHINA", image: "oshis/himehina.jpg", url: "https://www.youtube.com/@HimeHina" },
   ],
 
