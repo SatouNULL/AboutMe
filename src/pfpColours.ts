@@ -9,14 +9,36 @@ const AVATARS = [
 ];
 const SIZE = 64;
 const TOP_WEIGHT = 3; // how much more the top row counts than the bottom row
+const GREY_SATURATION = 0.15; // below this a colour counts as grey
+const COLOUR_BONUS = 2; // colourful pixels count this much more than grey ones
 const MIN_ACCENT_BRIGHTNESS = 140; // darker picks are lightened so they stay readable on the dark card
 
 function distance(a: Colour, b: Colour) {
   return Math.hypot(a.r - b.r, a.g - b.g, a.b - b.b);
 }
 
-// A picture's colours, most prominent first. Greys count too. Pixels count more the higher up
-// they are (where hair usually is), so hair colours tend to win.
+// Hue (0-360), saturation and lightness (0-1) of a colour
+function hsl(r: number, g: number, b: number) {
+  const max = Math.max(r, g, b) / 255;
+  const min = Math.min(r, g, b) / 255;
+  const lightness = (max + min) / 2;
+  const delta = max - min;
+  if (delta === 0) {
+    return { hue: 0, saturation: 0, lightness };
+  }
+  const saturation = delta / (1 - Math.abs(2 * lightness - 1));
+  let hue: number;
+  if (max === r / 255) hue = ((g - b) / 255 / delta) % 6;
+  else if (max === g / 255) hue = (b - r) / 255 / delta + 2;
+  else hue = (r - g) / 255 / delta + 4;
+  return { hue: (hue * 60 + 360) % 360, saturation, lightness };
+}
+
+// A picture's colours, most prominent first.
+// - Pixels are grouped by hue (20 degree slices) and lightness, so all the shades of one hair
+//   colour add up together instead of being split into many small groups.
+// - Greys count, but colours count double, so colourful hair beats a grey coat or background.
+// - Pixels count more the higher up they are (where hair usually is).
 async function prominentColours(src: string): Promise<Colour[]> {
   const image = new Image();
   image.src = src;
@@ -38,10 +60,21 @@ async function prominentColours(src: string): Promise<Colour[]> {
     if (pixels[i + 3] < 200 || Math.max(r, g, b) < 60 || Math.min(r, g, b) > 235) {
       continue;
     }
+
     // Smooth curve from TOP_WEIGHT on the top row down to 1 on the bottom row
     const fromTop = Math.floor(i / 4 / SIZE) / (SIZE - 1); // 0 = top, 1 = bottom
-    const weight = 1 + (TOP_WEIGHT - 1) * (1 - fromTop) ** 2;
-    const key = `${r >> 5},${g >> 5},${b >> 5}`;
+    let weight = 1 + (TOP_WEIGHT - 1) * (1 - fromTop) ** 2;
+
+    const { hue, saturation, lightness } = hsl(r, g, b);
+    const shade = Math.min(2, Math.floor(lightness * 3)); // dark, mid, light
+    let key: string;
+    if (saturation < GREY_SATURATION) {
+      key = `grey-${shade}`;
+    } else {
+      key = `${Math.floor(hue / 20)}-${shade}`;
+      weight *= COLOUR_BONUS;
+    }
+
     groups[key] ??= { weight: 0, count: 0, r: 0, g: 0, b: 0 };
     groups[key].weight += weight;
     groups[key].count += 1;
