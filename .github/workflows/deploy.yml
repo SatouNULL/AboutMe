@@ -29,6 +29,8 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
+    outputs:
+      artifact: github-pages-${{ github.run_attempt }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -75,6 +77,10 @@ jobs:
       - uses: actions/upload-pages-artifact@v4
         with:
           path: dist
+          # One artifact per attempt: re-running a run keeps the earlier attempts' artifacts, and
+          # deploy-pages fails if it finds more than one with the same name. Deploy reads this name
+          # from the build job's output, so re-running only the deploy job still finds it.
+          name: github-pages-${{ github.run_attempt }}
 
   deploy:
     needs: build
@@ -85,3 +91,5 @@ jobs:
     steps:
       - id: deployment
         uses: actions/deploy-pages@v4
+        with:
+          artifact_name: ${{ needs.build.outputs.artifact }}
