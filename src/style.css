@@ -327,8 +327,8 @@ h2 {
   text-align: center;
 }
 
-/* Coin toss between two identities of the same oshi */
-.coin-toss {
+/* spin between two identities of the same icon */
+.coin-spin {
   width: 48px;
   height: 48px;
   perspective: 300px;
@@ -347,6 +347,7 @@ h2 {
   position: absolute;
   inset: 0;
   backface-visibility: hidden;
+  transition: border-color 0.2s; /* faces must switch angle instantly, or they vanish mid-switch */
 }
 
 .character .coin img.coin-back,
@@ -358,7 +359,22 @@ h2 {
   transform: none;
 }
 
-.character:hover .coin-toss {
+/* At rest the landed face is shown flat (no half-turn on the back face) */
+.coin.rest,
+.coin.prep {
+  transition: none;
+}
+
+.character .coin.rest img.coin-back,
+.character:hover .coin.rest img.coin-back {
+  transform: none;
+}
+
+.coin.rest img.face-off {
+  visibility: hidden;
+}
+
+.character:hover .coin-spin {
   scale: 1.08;
 }
 
