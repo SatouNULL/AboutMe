@@ -80,7 +80,15 @@ jobs:
           fi
           fetch_avatar Steam steam.jpg "$steam"
 
+          # MyAnimeList: the profile page links a resized copy ("..._225w?s=..."), which can lose a GIF's
+          # animation; prefer the original upload (same link without the size part), else the resized one
           mal=$(curl -sfL -A "Mozilla/5.0" "https://myanimelist.net/profile/$MAL_USERNAME" | grep -oP 'data-src="\Khttps://cdn\.myanimelist\.net/s/common/userimages/[^"]+' | head -1 | sed 's/&amp;/\&/g' || true)
+          if [ -n "$mal" ]; then
+            mal_original=$(echo "$mal" | sed -E 's/_[0-9]+w(\?.*)?$//; s/\?.*$//')
+            if curl -sfI -o /dev/null "$mal_original"; then
+              mal="$mal_original"
+            fi
+          fi
           fetch_avatar MyAnimeList myanimelist.jpg "$mal"
       - run: npm run build
       - uses: actions/configure-pages@v5
