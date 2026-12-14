@@ -67,7 +67,17 @@ jobs:
           youtube=$(curl -sfL -A "Mozilla/5.0" "https://www.youtube.com/@$YOUTUBE_HANDLE" | grep -oP '<meta property="og:image" content="\K[^"]+' | head -1 | sed 's/=s[0-9]*-/=s460-/' || true)
           fetch_avatar YouTube youtube.jpg "$youtube"
 
-          steam=$(curl -sfL "https://steamcommunity.com/id/$STEAM_ID/?xml=1" | grep -oP '<avatarFull><!\[CDATA\[\K[^\]]+' | head -1 || true)
+          # Steam: the animated profile picture if one is equipped (a GIF; browsers show it fine even
+          # though the file is named .jpg, like Discord's GIFs in discord.png), else the still one
+          steam_xml=$(curl -sfL "https://steamcommunity.com/id/$STEAM_ID/?xml=1" || true)
+          steam=$(echo "$steam_xml" | grep -oP '<avatarFull><!\[CDATA\[\K[^\]]+' | head -1 || true)
+          steam_id64=$(echo "$steam_xml" | grep -oP '<steamID64>\K[0-9]+' | head -1 || true)
+          if [ -n "$steam_id64" ]; then
+            animated=$(curl -sf "https://api.steampowered.com/IPlayerService/GetProfileItemsEquipped/v1/?steamid=$steam_id64" | jq -r '.response.animated_avatar.image_small // empty' || true)
+            if [[ "$animated" == *.gif ]]; then
+              steam="https://cdn.fastly.steamstatic.com/steamcommunity/public/images/$animated"
+            fi
+          fi
           fetch_avatar Steam steam.jpg "$steam"
 
           mal=$(curl -sfL -A "Mozilla/5.0" "https://myanimelist.net/profile/$MAL_USERNAME" | grep -oP 'data-src="\Khttps://cdn\.myanimelist\.net/s/common/userimages/[^"]+' | head -1 | sed 's/&amp;/\&/g' || true)
