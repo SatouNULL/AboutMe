@@ -48,7 +48,7 @@ async function vibrantColours(src: string) {
 export async function applyPfpColours() {
   const chosen: Colour[] = [];
 
-  for (const src of ["avatars/github.png", "avatars/discord.png"]) {
+  for (const src of ["avatars/github.png", "avatars/discord.png", "avatars/youtube.jpg", "avatars/steam.jpg", "avatars/myanimelist.jpg"]) {
     const candidates = await vibrantColours(src).catch(() => []);
     let picked = 0;
     for (const colour of candidates) {

@@ -10,6 +10,9 @@ on:
 env:
   GITHUB_USERNAME: SatouNULL
   DISCORD_ID: "347309329537302528"
+  YOUTUBE_HANDLE: satouRKGK
+  STEAM_ID: Satou14
+  MAL_USERNAME: Satou14
 
 permissions:
   contents: read
@@ -34,14 +37,39 @@ jobs:
           cache: npm
       - run: npm ci
       - name: Update profile pictures
+        # A failed fetch keeps the committed picture and shows a warning on the run, without stopping the deploy
         run: |
-          curl -sfL -o github.tmp "https://github.com/$GITHUB_USERNAME.png" && mv github.tmp public/avatars/github.png
-          avatar=$(curl -sf "https://api.lanyard.rest/v1/users/$DISCORD_ID" | jq -r '.data.discord_user.avatar // empty')
-          if [ -n "$avatar" ]; then
+          # fetch_avatar <name> <file> <image url>
+          fetch_avatar() {
+            if [ -z "$3" ]; then
+              echo "::warning title=$1 profile picture::Could not find the $1 picture URL; kept the committed $2"
+            elif curl -sfL -o avatar.tmp "$3"; then
+              mv avatar.tmp "public/avatars/$2"
+              echo "Updated $1 profile picture"
+            else
+              echo "::warning title=$1 profile picture::Could not download $3; kept the committed $2"
+            fi
+          }
+
+          fetch_avatar GitHub github.png "https://github.com/$GITHUB_USERNAME.png"
+
+          discord=$(curl -sf "https://api.lanyard.rest/v1/users/$DISCORD_ID" | jq -r '.data.discord_user.avatar // empty' || true)
+          discord_url=""
+          if [ -n "$discord" ]; then
             extension=png
-            if [[ "$avatar" == a_* ]]; then extension=gif; fi
-            curl -sfL -o discord.tmp "https://cdn.discordapp.com/avatars/$DISCORD_ID/$avatar.$extension?size=256" && mv discord.tmp public/avatars/discord.png
+            if [[ "$discord" == a_* ]]; then extension=gif; fi
+            discord_url="https://cdn.discordapp.com/avatars/$DISCORD_ID/$discord.$extension?size=256"
           fi
+          fetch_avatar Discord discord.png "$discord_url"
+
+          youtube=$(curl -sfL -A "Mozilla/5.0" "https://www.youtube.com/@$YOUTUBE_HANDLE" | grep -oP '<meta property="og:image" content="\K[^"]+' | head -1 | sed 's/=s[0-9]*-/=s460-/' || true)
+          fetch_avatar YouTube youtube.jpg "$youtube"
+
+          steam=$(curl -sfL "https://steamcommunity.com/id/$STEAM_ID/?xml=1" | grep -oP '<avatarFull><!\[CDATA\[\K[^\]]+' | head -1 || true)
+          fetch_avatar Steam steam.jpg "$steam"
+
+          mal=$(curl -sfL -A "Mozilla/5.0" "https://myanimelist.net/profile/$MAL_USERNAME" | grep -oP 'data-src="\Khttps://cdn\.myanimelist\.net/s/common/userimages/[^"]+' | head -1 | sed 's/&amp;/\&/g' || true)
+          fetch_avatar MyAnimeList myanimelist.jpg "$mal"
       - run: npm run build
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3

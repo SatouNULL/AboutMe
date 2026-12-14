@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { profile } from "./profile";
-import Avatar from "./components/Avatar";
+import AvatarPipe from "./components/AvatarPipe";
 import Tabs from "./components/Tabs";
 import AboutPanel from "./components/AboutPanel";
 import MediaPanel from "./components/MediaPanel";
@@ -14,10 +14,16 @@ export default function App() {
   return (
     <main className="card">
       <header className="header">
-        <div className="avatars">
-          <Avatar name={profile.name} src="avatars/github.png" />
-          <Avatar name={profile.name} src="avatars/discord.png" />
-        </div>
+        <AvatarPipe
+          name={profile.name}
+          sources={[
+            "avatars/github.png",
+            "avatars/discord.png",
+            "avatars/youtube.jpg",
+            "avatars/steam.jpg",
+            "avatars/myanimelist.jpg",
+          ]}
+        />
         <h1>{profile.name}</h1>
       </header>
 
