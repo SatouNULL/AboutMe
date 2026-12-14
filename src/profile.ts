@@ -19,7 +19,12 @@ export const profile = {
   ],
   oshi: [
     { name: "AZKi", image: "oshis/azki.jpg", url: "https://www.youtube.com/@AZKi" },
-    { name: "Uruha Rushia", image: "oshis/uruha-rushia.jpg", url: "https://www.youtube.com/channel/UCl_gCybOJRIgOXw6Qb4qJzQ" },
+    {
+      name: "Uruha Rushia",
+      image: "oshis/uruha-rushia.jpg",
+      url: "https://www.youtube.com/channel/UCl_gCybOJRIgOXw6Qb4qJzQ",
+      alt: { name: "Mikeneko", image: "oshis/mikeneko.jpg", url: "https://www.youtube.com/@mikenekoko" },
+    },
     { name: "Tokino Sora", image: "oshis/tokino-sora.jpg", url: "https://www.youtube.com/@TokinoSora" },
     { name: "Hoshimachi Suisei", image: "oshis/hoshimachi-suisei.jpg", url: "https://www.youtube.com/@HoshimachiSuisei" },
     { name: "Kikirara Vivi", image: "oshis/kikirara-vivi.jpg", url: "https://www.youtube.com/@KikiraraVivi" },
@@ -36,7 +41,7 @@ export const profile = {
     { name: "Grimmi", image: "oshis/grimmi.jpg", url: "https://www.youtube.com/@grimmivt" },
     { name: "Salome", image: "oshis/hyakumantenbara-salome.jpg", url: "https://www.youtube.com/@HyakumantenbaraSalome" },
     { name: "Hanabasami Kyo", image: "oshis/hanabasami-kyo.jpg", url: "https://www.youtube.com/@kyo_hanabasami" },
-    { name: "Domyoji Cocoa", image: "oshis/domyoji-cocoa.jpg", url: "https://www.youtube.com/@cocoadomyoji" },
+    { name: "Domyoji Cocoa", note: "Second Iteration", image: "oshis/domyoji-cocoa.jpg", url: "https://www.youtube.com/@cocoadomyoji" },
     { name: "Tenjin Kotone", note: "First Iteration", image: "oshis/tenjin-kotone.jpg", url: "https://www.youtube.com/@tenjin-kotone" },
   ],
 

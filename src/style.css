@@ -327,6 +327,64 @@ h2 {
   text-align: center;
 }
 
+/* Coin toss between two identities of the same oshi */
+.coin-toss {
+  width: 48px;
+  height: 48px;
+  perspective: 300px;
+  transition: scale 0.2s;
+}
+
+.coin {
+  position: relative;
+  width: 48px;
+  height: 48px;
+  transform-style: preserve-3d;
+  transition: transform 1s cubic-bezier(0.2, 0.7, 0.3, 1);
+}
+
+.character .coin img {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+}
+
+.character .coin img.coin-back,
+.character:hover .coin img.coin-back {
+  transform: rotateY(180deg);
+}
+
+.character:hover .coin img.coin-front {
+  transform: none;
+}
+
+.character:hover .coin-toss {
+  scale: 1.08;
+}
+
+/* Stacks both names in one cell so the box fits the larger of the two */
+.name-stack {
+  display: grid;
+}
+
+.name-stack > span {
+  grid-area: 1 / 1;
+}
+
+.name-stack > .is-hidden {
+  visibility: hidden;
+}
+
+.character-note span {
+  font-size: inherit;
+  line-height: inherit;
+}
+
+.character:hover .character-note span {
+  color: inherit;
+}
+
+
 .links {
   display: flex;
   gap: 8px;
