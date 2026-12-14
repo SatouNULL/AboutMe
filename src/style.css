@@ -318,6 +318,15 @@ h2 {
   overflow-wrap: break-word;
 }
 
+.character-note {
+  margin-top: -3px;
+  font-size: 9px;
+  font-style: italic;
+  line-height: 1.2;
+  color: var(--muted);
+  text-align: center;
+}
+
 .links {
   display: flex;
   gap: 8px;
