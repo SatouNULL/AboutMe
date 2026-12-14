@@ -60,11 +60,11 @@ jobs:
           if [ -n "$discord" ]; then
             extension=png
             if [[ "$discord" == a_* ]]; then extension=gif; fi
-            discord_url="https://cdn.discordapp.com/avatars/$DISCORD_ID/$discord.$extension?size=256"
+            discord_url="https://cdn.discordapp.com/avatars/$DISCORD_ID/$discord.$extension?size=4096" # largest Discord serves; never bigger than the upload
           fi
           fetch_avatar Discord discord.png "$discord_url"
 
-          youtube=$(curl -sfL -A "Mozilla/5.0" "https://www.youtube.com/@$YOUTUBE_HANDLE" | grep -oP '<meta property="og:image" content="\K[^"]+' | head -1 | sed 's/=s[0-9]*-/=s460-/' || true)
+          youtube=$(curl -sfL -A "Mozilla/5.0" "https://www.youtube.com/@$YOUTUBE_HANDLE" | grep -oP '<meta property="og:image" content="\K[^"]+' | head -1 | sed 's/=s[0-9]*-/=s0-/' || true) # s0 = the original upload, not a resized copy
           fetch_avatar YouTube youtube.jpg "$youtube"
 
           # Steam: the animated profile picture if one is equipped (a GIF; browsers show it fine even
