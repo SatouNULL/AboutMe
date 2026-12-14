@@ -159,8 +159,10 @@ export const profile = {
     learning: ["German", "Japanese", "Chinese"],
   },
   links: [
-    { label: "GitHub", url: "https://github.com/SatouNULL" },
-    { label: "Discord", url: "https://discord.com/users/347309329537302528" },
-    { label: "MyAnimeList", url: "https://myanimelist.net/profile/Satou14" },
+    { label: "GitHub", url: "https://github.com/SatouNULL", icon: "icons/github.svg" },
+    { label: "Discord", url: "https://discord.com/users/347309329537302528", icon: "icons/discord.svg" },
+    { label: "MyAnimeList", url: "https://myanimelist.net/profile/Satou14", icon: "icons/myanimelist.svg" },
+    { label: "YouTube", url: "https://www.youtube.com/@satouRKGK", icon: "icons/youtube.svg" },
+    { label: "Steam", url: "https://steamcommunity.com/id/Satou14/", icon: "icons/steam.svg" },
   ],
 };

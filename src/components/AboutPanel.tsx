@@ -40,7 +40,7 @@ export default function AboutPanel() {
       <Section title="links">
         <div className="links">
           {profile.links.map((link) => (
-            <LinkButton key={link.url} label={link.label} url={link.url} />
+            <LinkButton key={link.url} label={link.label} url={link.url} icon={link.icon} />
           ))}
         </div>
       </Section>

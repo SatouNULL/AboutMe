@@ -427,3 +427,23 @@ h2 {
   border-color: var(--accent);
   color: var(--background);
 }
+
+.button:has(.link-icon),
+.button:has(.link-icon):hover {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 2px;
+  background: none;
+  border-color: transparent;
+  color: var(--text);
+}
+
+.link-icon {
+  display: block;
+  width: 20px;
+  height: 20px;
+  background: currentColor;
+  mask: center / contain no-repeat;
+  -webkit-mask: center / contain no-repeat;
+}
