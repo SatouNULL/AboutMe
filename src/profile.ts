@@ -43,6 +43,8 @@ export const profile = {
     { name: "Hanabasami Kyo", image: "oshis/hanabasami-kyo.jpg", url: "https://www.youtube.com/@kyo_hanabasami" },
     { name: "Domyoji Cocoa", note: "Second Iteration", image: "oshis/domyoji-cocoa.jpg", url: "https://www.youtube.com/@cocoadomyoji" },
     { name: "Tenjin Kotone", note: "First Iteration", image: "oshis/tenjin-kotone.jpg", url: "https://www.youtube.com/@tenjin-kotone" },
+    { name: "Ashizawa Saki", image: "oshis/ashizawa-saki.jpg", url: "https://www.youtube.com/channel/UCpDXyTzTvpVuW4LTwJ4ar9g" },
+    { name: "Nagihara Suzuna", image: "oshis/nagihara-suzuna.jpg", url: "https://www.youtube.com/@ChoGingaRecord" },
   ],
 
   waifus: [
