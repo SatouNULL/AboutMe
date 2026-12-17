@@ -9,7 +9,7 @@ export const profile = {
     {
       title: "Ado",
       url: "https://www.youtube.com/@Ado1024",
-      image: "artists/ado.jpg",
+      image: "artists/ado.png",
     },
     {
       title: "IA",
