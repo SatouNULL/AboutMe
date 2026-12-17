@@ -40,6 +40,23 @@ export function onFullLoaded(src: string, callback: () => void) {
   };
 }
 
+// Holding on to the loaded originals keeps them decoded in memory, so swapping is instant
+const keepDecoded: HTMLImageElement[] = [];
+
+// Originals that finish close together are swapped in the same frame, so the page updates in a
+// few calm steps instead of picture by picture
+const swapsDue = new Set<string>();
+function queueSwap(src: string) {
+  if (swapsDue.size === 0) {
+    requestAnimationFrame(() => {
+      const due = [...swapsDue];
+      swapsDue.clear();
+      due.forEach(markFullLoaded);
+    });
+  }
+  swapsDue.add(src);
+}
+
 function markFullLoaded(src: string) {
   loadedFull.add(src);
   listeners.get(src)?.forEach((callback) => callback());
@@ -77,9 +94,17 @@ function pump() {
     const image = new Image();
     image.decoding = "async";
     image.onload = () => {
-      if (job.full) markFullLoaded(job.full);
       running--;
       pump();
+      if (!job.full) return;
+      const full = job.full;
+      // Swap only once the original is decoded and ready to draw: swapping a downloaded but not
+      // yet decoded picture can show a blank frame, which flickers across the list.
+      keepDecoded.push(image);
+      image
+        .decode()
+        .catch(() => {})
+        .then(() => queueSwap(full));
     };
     image.onerror = () => {
       if (!job.full) markPreviewsMissing();
