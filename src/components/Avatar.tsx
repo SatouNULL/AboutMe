@@ -1,4 +1,5 @@
 import { useState } from "react";
+import ProgressiveImage from "./ProgressiveImage";
 
 type AvatarProps = {
   name: string;
@@ -12,5 +13,5 @@ export default function Avatar({ name, src }: AvatarProps) {
     return <div className="avatar">{name[0]}</div>;
   }
 
-  return <img className="avatar" src={src} alt={name} onError={() => setFailed(true)} />;
+  return <ProgressiveImage className="avatar" src={src} alt={name} onError={() => setFailed(true)} />;
 }

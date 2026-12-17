@@ -4,6 +4,8 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
+    "previews": "node scripts/make-previews.mjs",
+    "prebuild": "node scripts/make-previews.mjs",
     "build": "tsc && vite build",
     "preview": "vite preview"
   },

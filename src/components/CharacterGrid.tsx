@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import ProgressiveImage from "./ProgressiveImage";
 
 type Persona = {
   name: string;
@@ -31,7 +32,7 @@ type Phase = "rest" | "prep" | "spin";
 function PlainCharacter({ item }: { item: Persona }) {
   return (
     <a className="character" href={item.url} target="_blank" rel="noreferrer">
-      <img src={item.image} alt={item.name} />
+      <ProgressiveImage src={item.image} alt={item.name} />
       <span>{item.name}</span>
       {item.note && <small className="character-note">{item.note}</small>}
     </a>
@@ -92,8 +93,8 @@ function FlippingCharacter({ front, back }: { front: Persona; back: Persona }) {
     <a className="character" href={shown.url} target="_blank" rel="noreferrer">
       <div className="coin-spin">
         <div className={`coin ${phase}`} style={{ transform }}>
-          <img className={faceClass(0, "coin-front")} src={front.image} alt={flipped ? "" : front.name} />
-          <img className={faceClass(1, "coin-back")} src={back.image} alt={flipped ? back.name : ""} />
+          <ProgressiveImage className={faceClass(0, "coin-front")} src={front.image} alt={flipped ? "" : front.name} />
+          <ProgressiveImage className={faceClass(1, "coin-back")} src={back.image} alt={flipped ? back.name : ""} />
         </div>
       </div>
       <span className="name-stack">

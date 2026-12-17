@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { profile } from "./profile";
 import AvatarPipe from "./components/AvatarPipe";
+import { AVATARS } from "./avatars";
 import Tabs from "./components/Tabs";
 import AboutPanel from "./components/AboutPanel";
 import MediaPanel from "./components/MediaPanel";
@@ -16,13 +17,7 @@ export default function App() {
       <header className="header">
         <AvatarPipe
           name={profile.name}
-          sources={[
-            "avatars/github.png",
-            "avatars/discord.png",
-            "avatars/youtube.jpg",
-            "avatars/steam.jpg",
-            "avatars/myanimelist.jpg",
-          ]}
+          sources={AVATARS}
         />
         <h1>{profile.name}</h1>
       </header>

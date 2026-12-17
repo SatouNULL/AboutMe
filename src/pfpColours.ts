@@ -1,12 +1,7 @@
+import { AVATARS } from "./avatars";
+
 type Colour = { r: number; g: number; b: number };
 
-const AVATARS = [
-  "avatars/github.png",
-  "avatars/discord.png",
-  "avatars/youtube.jpg",
-  "avatars/steam.jpg",
-  "avatars/myanimelist.jpg",
-];
 const SIZE = 64;
 const TOP_WEIGHT = 3; // how much more the top row counts than the bottom row
 const GREY_SATURATION = 0.15; // below this a colour counts as grey

@@ -2,11 +2,11 @@ import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import App from "./App";
 import { applyPfpColours } from "./pfpColours";
-import { preloadOtherTabs } from "./preloadImages";
+import { preloadImages } from "./preloadImages";
 import "./style.css";
 
 applyPfpColours();
-preloadOtherTabs();
+preloadImages();
 
 createRoot(document.getElementById("root")!).render(
   <StrictMode>

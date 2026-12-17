@@ -1,3 +1,5 @@
+import ProgressiveImage from "./ProgressiveImage";
+
 type Cover = {
   title: string;
   url: string;
@@ -13,7 +15,7 @@ export default function CoverGrid({ items }: CoverGridProps) {
     <div className="covers">
       {items.map((item) => (
         <a className="cover" key={item.url} href={item.url} target="_blank" rel="noreferrer">
-          <img src={item.image} alt={item.title} />
+          <ProgressiveImage src={item.image} alt={item.title} />
           <span>{item.title}</span>
         </a>
       ))}
