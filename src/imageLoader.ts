@@ -12,6 +12,18 @@ export function previewOf(src: string) {
   return `previews/${src}.webp`;
 }
 
+// Turns false as soon as any preview fails to load (for example if a build had no previews);
+// from then on every picture loads its original directly instead of trying a preview first.
+let previewsWork = true;
+
+export function previewsAvailable() {
+  return previewsWork;
+}
+
+export function markPreviewsMissing() {
+  previewsWork = false;
+}
+
 const loadedFull = new Set<string>();
 const listeners = new Map<string, Set<() => void>>();
 
@@ -46,6 +58,7 @@ function nextJob(): { url: string; full?: string } | undefined {
     while (queue.length > 0) {
       const src = queue.shift()!;
       const isPreviewQueue = queue === previewQueue;
+      if (isPreviewQueue && !previewsWork) continue;
       const url = isPreviewQueue ? previewOf(src) : src;
       if (started.has(url)) continue;
       started.add(url);
@@ -69,6 +82,7 @@ function pump() {
       pump();
     };
     image.onerror = () => {
+      if (!job.full) markPreviewsMissing();
       running--;
       pump();
     };

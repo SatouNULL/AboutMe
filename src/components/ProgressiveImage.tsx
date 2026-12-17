@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { isFullLoaded, onFullLoaded, previewOf, prioritise } from "../imageLoader";
+import { isFullLoaded, markPreviewsMissing, onFullLoaded, previewOf, previewsAvailable, prioritise } from "../imageLoader";
 
 type ProgressiveImageProps = {
   src: string;
@@ -9,11 +9,11 @@ type ProgressiveImageProps = {
 };
 
 // Shows the small preview first and swaps in the full-quality original once it has loaded.
-// If there is no preview (for example in development before running `npm run previews`),
-// it shows the original straight away.
+// If there is no preview (for example in development before running `npm run previews`), it
+// shows the original instead, and every picture after it skips previews altogether.
 export default function ProgressiveImage({ src, alt, className, onError }: ProgressiveImageProps) {
   const [full, setFull] = useState(() => isFullLoaded(src));
-  const [noPreview, setNoPreview] = useState(false);
+  const [noPreview, setNoPreview] = useState(() => !previewsAvailable());
 
   useEffect(() => {
     if (isFullLoaded(src)) {
@@ -25,12 +25,22 @@ export default function ProgressiveImage({ src, alt, className, onError }: Progr
     return onFullLoaded(src, () => setFull(true));
   }, [src]);
 
+  const showingOriginal = full || noPreview;
+
   return (
     <img
       className={className}
-      src={full || noPreview ? src : previewOf(src)}
-      alt={alt}
-      onError={() => (full || noPreview ? onError?.() : setNoPreview(true))}
+      src={showingOriginal ? src : previewOf(src)}
+      // No text while showing a preview, so a missing preview never flashes the name as text
+      alt={showingOriginal ? alt : ""}
+      onError={() => {
+        if (showingOriginal) {
+          onError?.();
+        } else {
+          markPreviewsMissing();
+          setNoPreview(true);
+        }
+      }}
     />
   );
 }

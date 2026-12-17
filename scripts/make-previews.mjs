@@ -2,10 +2,11 @@
 // Runs before every build (npm "prebuild"); run it by hand with `npm run previews`.
 // The originals in public/ are never changed. Previews go to public/previews/<same path>.webp
 // (for example public/previews/characters/cc.png.webp) and are not committed.
-// Needs ffmpeg; without it the site still works and simply loads the originals straight away.
-import { execFileSync } from "node:child_process";
+// Uses sharp (an npm package), so it works the same locally and on GitHub's build machines,
+// which have no ffmpeg.
 import { existsSync, mkdirSync, readdirSync, statSync } from "node:fs";
 import { dirname, join } from "node:path";
+import sharp from "sharp";
 
 const PUBLIC = "public";
 const OUT = join(PUBLIC, "previews");
@@ -14,13 +15,6 @@ const OUT = join(PUBLIC, "previews");
 const SIZES = { avatars: 260, characters: 160, oshis: 160, artists: 120, covers: 88 };
 const QUALITY = 90;
 const PICTURE = /\.(png|jpe?g|gif|webp)$/i;
-
-try {
-  execFileSync("ffmpeg", ["-version"], { stdio: "ignore" });
-} catch {
-  console.warn("make-previews: ffmpeg not found, skipping previews (originals will load directly)");
-  process.exit(0);
-}
 
 let made = 0;
 let upToDate = 0;
@@ -37,8 +31,10 @@ for (const [folder, size] of Object.entries(SIZES)) {
     }
     mkdirSync(dirname(preview), { recursive: true });
     // First frame only (animated GIFs become a still preview); never enlarged
-    const scale = `scale='min(iw,${size})':'min(ih,${size})':force_original_aspect_ratio=decrease`;
-    execFileSync("ffmpeg", ["-v", "error", "-y", "-i", source, "-frames:v", "1", "-vf", scale, "-c:v", "libwebp", "-quality", String(QUALITY), preview]);
+    await sharp(source, { animated: false })
+      .resize(size, size, { fit: "inside", withoutEnlargement: true })
+      .webp({ quality: QUALITY })
+      .toFile(preview);
     made++;
   }
 }
