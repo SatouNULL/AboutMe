@@ -37,7 +37,7 @@ export const profile = {
     { name: "Moona Hoshinova", image: "oshis/moona-hoshinova.png", url: "https://www.youtube.com/@MoonaHoshinova" },
     { name: "Shiori Novella", image: "oshis/shiori-novella.png", url: "https://www.youtube.com/@ShioriNovella" },
     { name: "HIMEHINA", image: "oshis/himehina.png", url: "https://www.youtube.com/@HimeHina" },
-    { name: "VESPERBELL", image: "oshis/vesperbell.webp", url: "https://www.youtube.com/@VESPERBELL" },
+    { name: "VESPERBELL", image: "oshis/vesperbell.png", url: "https://www.youtube.com/@VESPERBELL" },
     { name: "Yubari Rei", image: "oshis/yubari-rei.png", url: "https://www.youtube.com/@yubarirei" },
     { name: "Grimmi", image: "oshis/grimmi.jpg", url: "https://www.youtube.com/@grimmivt" },
     { name: "Salome", image: "oshis/hyakumantenbara-salome.png", url: "https://www.youtube.com/@HyakumantenbaraSalome" },
