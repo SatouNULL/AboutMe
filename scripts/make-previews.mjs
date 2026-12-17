@@ -9,9 +9,10 @@ import { dirname, join } from "node:path";
 
 const PUBLIC = "public";
 const OUT = join(PUBLIC, "previews");
-// Longest side of the preview, per folder: about 2.5x the size the pictures are shown at
-const SIZES = { avatars: 220, characters: 120, oshis: 120, artists: 90, covers: 66 };
-const QUALITY = 75;
+// Longest side of the preview, per folder: about 3x the size the pictures are shown at, so the
+// preview already looks sharp and the swap to the original is hardly noticeable
+const SIZES = { avatars: 260, characters: 160, oshis: 160, artists: 120, covers: 88 };
+const QUALITY = 90;
 const PICTURE = /\.(png|jpe?g|gif|webp)$/i;
 
 try {
